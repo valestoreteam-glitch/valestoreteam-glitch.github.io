@@ -308,28 +308,28 @@ r.setPixelRatio(Math.min(devicePixelRatio,2));
 r.outputColorSpace=THREE.SRGBColorSpace;
 el.appendChild(cv);
 const s=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.15,9.4);
+const cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.set(0,.22,7.6);
 s.add(new THREE.HemisphereLight(0xffffff,0x1b5e30,0.95));
 const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(-3,7,5);s.add(d);
 const d2=new THREE.DirectionalLight(0xf5ffd0,1.0);d2.position.set(4,2,3);s.add(d2);
 const d3=new THREE.DirectionalLight(0xecffb0,1.3);d3.position.set(0,8,2);s.add(d3);
 
 const loader=new THREE.TextureLoader();
-const tex=await loader.loadAsync('./assets/label-wrap.jpg');
+const tex=await loader.loadAsync('./assets/label-wrap.jpg?v=real1');
 tex.colorSpace=THREE.SRGBColorSpace;
 tex.anisotropy=Math.min(8,r.capabilities.getMaxAnisotropy());
 tex.wrapS=THREE.RepeatWrapping;
 tex.offset.x=0.5; // u=0 is +Z (front); center of wrap is the label
-const lidTex=await loader.loadAsync('./assets/lid-top.jpg');
+const lidTex=await loader.loadAsync('./assets/lid-top.jpg?v=real1');
 lidTex.colorSpace=THREE.SRGBColorSpace;
 
-const labelR=1.68,labelH=1.80,clearH=1.15,clearR=1.64,lidH=0.48,lidR=1.76;
+const labelR=1.80,labelH=1.50,clearH=0.36,clearR=1.76,lidH=0.70,lidR=1.90;
 const jar=new THREE.Group();
 
 // Label body
 const body=new THREE.Mesh(
   new THREE.CylinderGeometry(labelR,labelR,labelH,64,1,true),
-  new THREE.MeshStandardMaterial({map:tex,roughness:.42,metalness:.04})
+  new THREE.MeshStandardMaterial({map:tex,roughness:.38,metalness:.05})
 );
 body.position.y=0;
 jar.add(body);
@@ -403,7 +403,7 @@ for(let i=0;i<48;i++){
 // Center the jar visually
 const totalH=labelH+clearH+lidH;
 jar.position.y=-0.15;
-jar.rotation.x=.02;
+jar.rotation.x=.05;
 s.add(jar);
 
 // Floating gummies around the jar
